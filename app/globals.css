@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-white text-slate-900;
+}
+
+
+@keyframes plane-move {
+  0% {
+    transform: translateX(-10%) translateY(-50%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(110vw) translateY(-50%);
+    opacity: 0;
+  }
+}
+
+.animate-plane {
+  animation: plane-move 4s linear infinite;
+}
+
+
+
+@keyframes logo-fly {
+  0% {
+    transform: translateY(-20px) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+
+@keyframes plane-takeoff {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(6px) translateY(-4px) rotate(20deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(12px) translateY(-8px) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.animate-plane {
+  animation: plane-takeoff 0.45s ease-out forwards;
+}
+
+@keyframes plane-float {
+  0% { transform: translateX(0) translateY(0) rotate(0deg) ;
+    opacity: 0.6; }
+  50% { transform: translateX(6px) translateY(-4px) rotate(20deg); 
+    opacity: 0.9; }
+  100% {transform: translateX(12px) translateY(-8px) rotate(45deg);
+  opacity: 1; }
+}
+
+.animate-plane {
+  animation: plane-float 1.6s ease-in;
+}
+
+
+
+
+
+
+/* ======================
+   AVIÓN PREMIUM LOADER
+   ====================== */
+
+.plane-icon {
+  width: 64px;
+  height: 64px;
+  color: #2563eb; /* blue-600 */
+  transform: rotate(-45deg);
+  animation: plane-fly 1.8s ease-in-out infinite;
+  z-index: 10;
+}
+
+/* Movimiento del avión */
+@keyframes plane-fly {
+  0% {
+    transform: translateY(0) rotate(-45deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-45deg);
+  }
+}
+
+/* Sombra */
+.plane-shadow {
+  width: 60px;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.15);
+  filter: blur(10px);
+  border-radius: 999px;
+  margin-top: 8px;
+  animation: shadow-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes shadow-pulse {
+  0% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(0.75) rotate(-45deg); opacity: 0.1; }
+  100% { transform: scale(1); opacity: 0.2; }
+}
+
+/* ======================
+   NUBES
+   ====================== */
+
+.cloud {
+  position: absolute;
+  top: 30%;
+  width: 120px;
+  height: 40px;
+  background: #e5e7eb; /* slate-200 */
+  border-radius: 999px;
+  opacity: 0.6;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #e5e7eb;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  top: -20px;
+}
+
+.cloud::before {
+  left: 15px;
+}
+
+.cloud::after {
+  right: 15px;
+}
+
+/* Movimiento de nubes */
+.cloud-1 {
+  left: -30%;
+  animation: cloud-move 14s linear infinite;
+}
+.cloud-2 {
+  top: 45%;
+  left: -40%;
+  animation: cloud-move 18s linear infinite;
+}
+.cloud-3 {
+  top: 60%;
+  left: -50%;
+  animation: cloud-move 22s linear infinite;
+}
+
+@keyframes cloud-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(160vw);
+  }
+}
